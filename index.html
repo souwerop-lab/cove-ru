@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Кресло Cove на заказ, Orrin</title>
+<meta name="description" content="Кресло Cove от Orrin. Выберите ткань, ножки и ширину, посмотрите итоговую цену и оформите заказ. Изготовление на заказ за пять недель. Демо-проект, компания вымышленная.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Кресло Cove на заказ, Orrin">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:description" content="Шесть тканей, четыре отделки ножек, три ширины. Цена меняется при каждом выборе. Демо-проект.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://souwerop-lab.github.io/cove-ru/og-ru.jpg">
+<meta property="og:url" content="https://souwerop-lab.github.io/cove-ru/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts-ru/inter-ru-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/chairs/moss.jpg" imagesrcset="assets/chairs/moss-m.jpg 640w, assets/chairs/moss.jpg 1200w" imagesizes="(max-width:900px) 88vw, 45vw" fetchpriority="high">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="style.css?v=my0e4jwt">
+</head>
+<body>
+<a class="skip" href="#panel">Перейти к заказу</a>
+
+<header class="top">
+  <a class="logo" href="#chair" aria-label="Orrin, на главную">Orrin</a>
+  <nav aria-label="Главное меню">
+    <a href="#details">Детали</a><a href="#build">Как делаем</a><a href="#delivery">Доставка</a><a href="#faq">Вопросы</a>
+  </nav>
+  <a class="contact" href="#order-sec"><span class="c-full">Заказать кресло</span><span class="c-short">Заказать</span></a>
+</header>
+
+<main>
+<noscript><style>.view,.sum,.btn-buy,.bar,.panel-foot,.swatch-line{display:none!important}</style><p style="padding:20px var(--pad);background:var(--soft)">Для конфигуратора нужен JavaScript. Cove: от 80 000 ₽, на заказ за пять недель, доставка включена. Ткани: бежевое букле, шалфейный лён, оливковая шерсть, синяя шерсть, сливовый велюр, коньячная кожа.</p></noscript>
+<section class="hero" id="chair" aria-labelledby="h1">
+  <div class="stage-col">
+    <div class="hero-copy">
+      <h1 id="h1">Кресло Cove</h1>
+      <p>Изготовим за пять недель. От 80 000 ₽ (Компакт, бежевое букле, ножки из дуба). Доставка по России.</p>
+    </div>
+
+    <div class="stage">
+    <div class="view" id="view" role="radiogroup" aria-label="Вид">
+      <button type="button" role="radio" aria-checked="true" data-view="photo" class="on">Фото</button>
+      <button type="button" role="radio" aria-checked="false" data-view="3d" tabindex="-1">Повернуть в 3D</button>
+    </div>
+    <div class="car" id="car" role="group" aria-roledescription="carousel" aria-label="Cove в шести тканях" tabindex="0">
+      <div class="car-track" id="car-track"><div class="slide" style="width:min(100%,420px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)"><img src="assets/chairs/moss.jpg" alt="Кресло Cove: оливковая шерсть, ножки из натурального дуба" width="1200" height="1200"></div></div>
+      <div class="v3d" id="v3d" hidden role="img" aria-label="Интерактивная 3D-модель кресла Cove с выбранными тканью, ножками и шириной. Потяните в сторону, чтобы повернуть."><p class="v3d-hint" id="v3d-hint" aria-hidden="true">Загрузка 3D…</p></div>
+      <svg class="dim" id="dim" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    </div>
+    </div>
+
+    <div class="angles" id="angles" role="radiogroup" aria-label="Ракурс"></div>
+
+    <div class="car-ctrl">
+      <button class="arr" type="button" id="prev" aria-label="Предыдущая ткань"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+      <div class="prog" id="prog" role="radiogroup" aria-label="Ткань"></div>
+      <button class="arr" type="button" id="next" aria-label="Следующая ткань"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel" aria-labelledby="h-panel">
+    <h2 class="panel-h" id="h-panel">Ваше кресло</h2>
+
+    <div class="row">
+      <img class="row-img js-thumb" src="assets/chairs/moss-s.jpg" alt="" width="160" height="160">
+      <div class="row-main">
+        <div class="row-top"><span class="row-k">Ткань</span><span class="row-d js-fabric-delta"></span></div>
+        <p class="row-v js-fabric-name"></p>
+        <div class="dots" role="radiogroup" aria-label="Ткань" id="dots-fabric"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-top"><span class="row-k">Ножки</span><span class="row-d js-legs-delta"></span></div>
+        <p class="row-v js-legs-name"></p>
+        <div class="dots" role="radiogroup" aria-label="Ножки" id="opts-legs"></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="row-main">
+        <div class="row-top"><span class="row-k">Ширина</span><span class="row-d js-size-dims"></span></div>
+        <div class="seg" role="radiogroup" aria-label="Ширина" id="seg-size"></div>
+      </div>
+    </div>
+
+    <ul class="perks">
+      <li>Бесплатная доставка по России, кресло занесут два грузчика</li>
+      <li>100 дней на возврат, заберём бесплатно</li>
+      <li>Пять лет гарантии на каркас</li>
+    </ul>
+    <p class="swatch-line">Не уверены в цвете? <button type="button" class="link js-samples">Образцы бесплатно</button></p>
+
+    <div class="sum">
+      <div class="sum-l">
+        <p>Итого с доставкой</p>
+        <small>Отправка до <span class="js-ship"></span></small>
+        <small class="nb">3–⁠5 дней в пути</small>
+      </div>
+      <output class="sum-p js-price" aria-live="polite"></output>
+    </div>
+    <button class="btn btn-buy js-order" type="button">Заказать кресло <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    <p class="panel-foot">100 дней на возврат. Заберём бесплатно.</p>
+  </aside>
+</section>
+
+<section class="details" id="details" aria-labelledby="h-details">
+  <div class="det-head">
+    <h2 id="h-details">Детали</h2>
+    
+  </div>
+  <div class="det-grid">
+    <figure class="det-fig" id="det-fig">
+      <div class="det-zoom" id="det-zoom"><i class="floor" aria-hidden="true"></i><img id="det-img" src="assets/chairs/moss.jpg" alt="Кресло Cove: оливковая шерсть, ножки из натурального дуба" width="1200" height="1200" decoding="async"></div>
+      <figcaption class="det-cap" id="det-cap" aria-live="polite"></figcaption>
+      <button type="button" class="det-back" id="det-back" tabindex="-1" aria-label="Вернуться ко всему креслу">← Все детали</button>
+    </figure>
+    <div class="det-side">
+      <ol class="det-list" id="det-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="build" aria-labelledby="h-build">
+  <div class="split">
+    <img src="assets/workshop.jpg" srcset="assets/workshop-m.jpg 800w, assets/workshop.jpg 1536w" sizes="(max-width:900px) 100vw, 50vw" alt="Мастерская: рулон оливковой шерсти и корпус Cove с прикреплённой скобами тканью" width="1536" height="1024" loading="lazy">
+    <div class="split-text">
+      <h2 id="h-build">Как мы делаем</h2>
+      <p>Начинаем после заказа. Кресло в ткани делаем пять недель, в коже шесть.</p>
+      <ol class="steps">
+        <li><b>Неделя 1</b><span>Раскраиваем вашу ткань из рулона и подписываем номером заказа.</span></li>
+        <li><b>Неделя 2</b><span>Склеиваем буковый каркас и вручную шлифуем гнутый корпус.</span></li>
+        <li><b>Неделя 3</b><span>Набиваем и обшиваем сиденье и подушку спинки.</span></li>
+        <li><b>Неделя 4</b><span>Ставим выбранные ножки и вшиваем в корпус тканевую бирку.</span></li>
+        <li><b>Неделя 5</b><span>Мастер проверяет швы, сверяет кресло с заказом, и мы его отправляем.</span></li>
+      </ol>
+      <figure class="maker"><img src="assets/people/tom.jpg" alt="Том, обивщик, проверяет шов (пример фото)" width="72" height="72" loading="lazy"><figcaption><b>Тимофей Рязанов, обивщик</b><span>На пятой неделе проверяет каждый шов и подписывает тканевую бирку. <em class="ex">Пример</em></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="delivery" id="delivery" aria-labelledby="h-delivery">
+  <div class="split split-r">
+    <img src="assets/room-moss.jpg" srcset="assets/room-moss-m.jpg 800w, assets/room-moss.jpg 1536w" sizes="(max-width:900px) 100vw, 50vw" alt="Cove из оливковой шерсти на дубовых ножках в гостиной, рядом ореховый столик" width="1536" height="1024" loading="lazy">
+    <div class="split-text">
+      <h2 id="h-delivery">Доставка и возврат</h2>
+      <dl class="facts">
+        <div><dt>Доставка</dt><dd>По России доставляем бесплатно, кресло занесут два грузчика. За границу пока не отправляем.</dd></div>
+        <div><dt>100 дней на возврат</dt><dd>Если кресло не подойдёт, в течение 100 дней заберём его и вернём всю сумму.</dd></div>
+        <div><dt>Образцы</dt><dd>Бесплатно пришлём до трёх образцов ткани. Почтой по России четыре дня.</dd></div>
+        <div><dt>Гарантия</dt><dd>Пять лет на каркас.</dd></div>
+      </dl>
+      <button class="btn btn-line js-samples" type="button">Заказать образцы бесплатно</button>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-labelledby="h-rev">
+  <h2 id="h-rev">Отзывы покупателей <span class="ex">Примеры отзывов</span></h2>
+  <div class="rev-grid">
+    <figure><blockquote>Вживую ткань темнее, чем на экране, и так мне нравится больше. Сначала заказала образцы и все выходные прикладывала их к шторам.</blockquote><figcaption><img class="rev-ph" src="assets/people/hannah.jpg" alt="Анна, автор отзыва, в своей гостиной (пример фото)" width="96" height="96" loading="lazy"><span>Анна, Казань · Оливковая шерсть, дуб · куплено в марте · пример</span></figcaption></figure>
+    <figure><blockquote>Привезли в двух коробках, подняли на третий этаж, ни одной царапины. Швы везде ровные, бирка вшита, как и обещали.</blockquote><figcaption><span>Иван, Екатеринбург · Синяя шерсть, орех · куплено в мае · пример</span></figcaption></figure>
+    <figure><blockquote>Взяла широкое, чтобы читать, забравшись с ногами. Через неделю поняла, что возвращать не буду.</blockquote><figcaption><span>Мария, Новосибирск · Бежевое букле, латунь · куплено в июне · пример</span></figcaption></figure>
+  </div>
+  </section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq">Вопросы</h2>
+  <div class="faq-list">
+    <details><summary>Совпадёт ли цвет ткани с экраном?</summary><p>Почти, но экраны показывают цвет по-разному. Закажите бесплатные образцы и посмотрите на них там, где будет стоять кресло. Ткань можно поменять до раскроя, то есть в первую неделю.</p></details>
+    <details><summary>Можно ли сделать кресло по моим размерам?</summary><p>Пока нет. Есть три ширины, от 70 до 93 см. Напишите в комментарии к заказу размер места, и мы подскажем, какая подойдёт.</p></details>
+    <details><summary>На фото ножки из дуба. Как выглядят остальные?</summary><p>Форма та же, материал другой: морёный орех, чёрная матовая сталь или сатинированная латунь. Фото вашего кресла пришлём до отправки.</p></details>
+    <details><summary>Как ухаживать за креслом?</summary><p>Шерсть и букле: чистить щёткой, пятна убирать локально. Лён: пылесосить, пролитое промокнуть. Велюр: чистить щёткой по ворсу. Кожа: протирать, раз в год наносить кондиционер.</p></details>
+    <details><summary>Когда оплачивать?</summary><p>При оформлении заказа. Если вернёте кресло в течение 100 дней, отдадим всю сумму, включая доставку.</p></details>
+  </div>
+</section>
+
+<section class="final" id="order-sec" aria-labelledby="h-final">
+  <img class="final-img js-thumb" src="assets/chairs/moss-s.jpg" alt="" width="160" height="160">
+  <div class="final-text">
+    <h2 id="h-final">Ваше кресло Cove</h2>
+    <p class="js-final"></p>
+  </div>
+  <output class="final-p js-price"></output>
+  <button class="btn btn-buy js-order" type="button">Заказать кресло</button>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="#chair">Orrin</a>
+  <p class="demo">Демо-проект, компания вымышленная. Цены, условия доставки, 100 дней на возврат и гарантия указаны для примера. Оплата не списывается, заказ никуда не уходит.</p>
+  <p class="small">Мастерская Orrin (вымышленная) · ул. Мельничная, 14, Москва · Пн–Пт 9:00–17:00</p>
+  <p class="small"><a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия</a> · Фото кресел и людей сгенерированы для демо. Шрифт: Inter (OFL).</p>
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <span class="bar-sum"><span class="bar-l1"><span class="js-fabric-name"></span></span><small><span class="js-size-name"></span> · 100 дней</small></span>
+  <output class="js-price"></output>
+  <button class="btn btn-buy js-order" type="button" tabindex="-1">Заказать</button>
+</div>
+
+<dialog id="order" aria-labelledby="o-title">
+  <form method="dialog" id="o-form" novalidate>
+    <button class="x" type="button" id="o-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="o-grid">
+      <aside class="o-sum">
+        <img class="js-thumb o-chair" src="assets/chairs/moss-s.jpg" alt="" width="160" height="160">
+        <h2 id="o-title">Ваше кресло Cove</h2>
+        <div class="o-sw"><p>Бесплатно до трёх тканей, почтой по России за четыре дня. Кресло заказывать не обязательно.</p><ul class="o-swl"></ul></div>
+        <dl class="o-chair">
+          <div><dt>Ткань</dt><dd class="js-fabric-name"></dd></div>
+          <div><dt>Ножки</dt><dd class="js-legs-name"></dd></div>
+          <div><dt>Ширина</dt><dd><span class="js-size-name"></span> <span class="js-size-w"></span></dd></div>
+          <div><dt>Отправка до</dt><dd class="js-ship"></dd></div>
+          <div><dt>Код заказа</dt><dd class="js-code"></dd></div>
+        </dl>
+        <div class="o-total o-chair"><span>Итого</span><output class="js-price"></output></div>
+      </aside>
+      <div class="o-fields">
+        <p class="o-lead" id="o-lead">В этом демо оплата не списывается.</p>
+        <label>Имя и фамилия<input name="name" autocomplete="name" required></label>
+        <label>Электронная почта<input name="email" type="email" autocomplete="email" required></label>
+        <label>Страна
+          <select name="country" required autocomplete="country-name"><option value="">Выберите…</option><option selected>Россия</option></select>
+        </label>
+        <label>Адрес доставки (Россия)<textarea name="address" rows="2" autocomplete="street-address" required></textarea></label>
+        <label>Комментарий для мастерской (необязательно)<textarea name="note" rows="2" placeholder="Ширина места, этаж, лифт…"></textarea></label>
+        <label class="check"><input type="checkbox" name="terms" required> Я понимаю, что это демо: деньги не списываются, кресло не отправляется.</label>
+        <p class="err" id="o-err" role="alert" hidden></p>
+        <button class="btn btn-buy" type="submit" id="o-submit">Оформить демо-заказ</button>
+      </div>
+    </div>
+  </form>
+  <div class="o-done" id="o-done" hidden>
+    <button class="x" type="button" id="o-close2" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="o-done-h">Заказ принят</h2>
+    <p id="o-done-p">В настоящем магазине мы прислали бы на <b id="o-mail"></b> дату, когда начнём работу. Плановая отправка: <b class="js-ship"></b>. Это демо, ничего не отправлено и не списано.</p>
+    <button class="btn btn-line" type="button" id="o-again">Вернуться к креслу</button>
+  </div>
+</dialog>
+
+<script type="module" src="app.js?v=my0e4jwt"></script>
+<noscript><p style="padding:24px">Cove: от 80 000 ₽, на заказ за пять недель. Для конфигуратора нужен JavaScript.</p></noscript>
+</body>
+</html>
